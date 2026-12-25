@@ -24,7 +24,8 @@ jobs:
       - run: ruff check .
       - run: mypy app
       - run: pytest -q
-      - run: pip-audit -r requirements.txt
+      # Pillow comes with fastembed, and nothing here uses its ImageMath. Remove the exception once Pillow has a fix.
+      - run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
   web:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: apps/web } }
