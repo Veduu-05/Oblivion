@@ -1,0 +1,15 @@
+**/node_modules
+**/.next
+**/.env*
+**/.venv
+**/.data
+**/__pycache__
+**/.*_cache
+.git
+.claude
+docs
+apps/api/tests
+*.zip
+*.log
+.DS_Store
+Thumbs.db

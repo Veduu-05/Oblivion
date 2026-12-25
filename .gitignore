@@ -1,0 +1,28 @@
+# Dependencies & virtualenvs
+node_modules/
+.venv/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local data & tool caches
+.data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Next.js build artifacts
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local editor / OS / archive clutter
+.claude/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

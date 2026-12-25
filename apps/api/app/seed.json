@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Hear a spindle bearing fail two weeks early",
+    "org": "Kaveri Precision Works",
+    "industry": "Automotive",
+    "category": "Maintenance",
+    "difficulty": "intermediate",
+    "skills": [
+      "Python",
+      "Signal processing",
+      "Vibration analysis"
+    ],
+    "status": "published",
+    "context": "Twelve lathes run two shifts. Four already have accelerometers that log vibration at 10 kHz. We have eight months of recordings, with six labelled failures.",
+    "constraints": "Sensors must be fitted without opening the spindle housing. Processing has to run on a local PC because the shop floor has no internet access. Hardware should cost less than one replacement bearing per machine.",
+    "problem_statement": "Spindle bearings on our CNC lathes fail without warning. Each failure stops a line for most of a shift and scraps the part on the machine. We replace bearings on a calendar today, which throws away good ones and still misses bad ones.",
+    "expected_outcome": "A method that flags a failing bearing at least ten days ahead on our recordings. Show how many false alarms it raises per machine per month."
+  },
+  {
+    "title": "Catch weld porosity before the paint shop",
+    "org": "Norrvik Chassis",
+    "industry": "Automotive",
+    "category": "Quality",
+    "difficulty": "advanced",
+    "skills": [
+      "Computer vision",
+      "Python",
+      "Welding"
+    ],
+    "status": "published",
+    "context": "Frames pass a fixed station every 40 seconds. Lighting is controlled there and an industrial camera is already mounted. We can share 3,000 weld photos, about 200 of them defective.",
+    "constraints": "The check must finish within 8 seconds. It cannot touch the frame. Operators need to see why a weld was rejected.",
+    "problem_statement": "Porous welds on seat frames are found after painting, when rework costs the most. Manual inspection covers one frame in twenty.",
+    "expected_outcome": "A working inspection approach tested on our photos, with the missed-defect rate stated separately from the false-reject rate."
+  },
+  {
+    "title": "Pick mixed produce crates with one gripper",
+    "org": "Lindqvist Cold Chain",
+    "industry": "Logistics",
+    "category": "Automation",
+    "difficulty": "advanced",
+    "skills": [
+      "Robotics",
+      "Mechanical design",
+      "ROS"
+    ],
+    "status": "published",
+    "context": "There are five crate types, from cardboard trays to rigid plastic. The robot arm carries 25 kg at the wrist and accepts a standard tool flange.",
+    "constraints": "The gripper must work with condensation on every surface. Tool weight is limited to 6 kg. No crate may be modified.",
+    "problem_statement": "Our palletising robot drops or crushes crates when sizes are mixed. Staff stack mixed loads by hand in a room kept at 3 °C.",
+    "expected_outcome": "A gripper concept with force calculations for all five crate types. A small prototype or simulation is welcome."
+  },
+  {
+    "title": "Recover heat from spent dye baths",
+    "org": "Tamra Textile Mills",
+    "industry": "Textiles",
+    "category": "Energy",
+    "difficulty": "intermediate",
+    "skills": [
+      "Thermodynamics",
+      "Heat exchangers",
+      "Process engineering"
+    ],
+    "status": "published",
+    "context": "Nine vessels drain at different times through the day. Each batch is roughly 2,000 litres. Fresh water arrives at about 25 °C.",
+    "constraints": "Spent liquor carries lint that blocked the plate exchanger we tried before. Floor space beside the vessels is 2 m by 1.5 m. Fresh water must never mix with spent dye.",
+    "problem_statement": "We drain dye baths at 85 °C and heat the next one from cold. The boiler is our largest energy cost.",
+    "expected_outcome": "A sized heat recovery layout with expected savings per batch and a cleaning plan the night crew can follow."
+  },
+  {
+    "title": "Halve changeover time on a stamping press",
+    "org": "Kaveri Precision Works",
+    "industry": "Metals",
+    "category": "Manufacturing",
+    "difficulty": "beginner",
+    "skills": [
+      "Lean manufacturing",
+      "CAD",
+      "Time study"
+    ],
+    "status": "published",
+    "context": "Three operators do four changeovers a week. We have filmed six complete changeovers from two angles.",
+    "constraints": "The press itself cannot be modified. Any new fixture must be made in our own tool room. Two-hand safety controls stay as they are.",
+    "problem_statement": "Swapping dies on our 160-tonne press takes 95 minutes. Short orders now spend longer in setup than in production.",
+    "expected_outcome": "A step-by-step changeover plan that separates work done while the press is running from work done while it is stopped. Include drawings for any fixture."
+  },
+  {
+    "title": "Find leaks in pump data nobody reads",
+    "org": "Ostra Water Board",
+    "industry": "Water",
+    "category": "Data",
+    "difficulty": "beginner",
+    "skills": [
+      "Python",
+      "Statistics",
+      "Time series"
+    ],
+    "status": "published",
+    "context": "There are 31 stations with three years of logs in CSV. Repair records list 74 confirmed leaks with dates and locations.",
+    "constraints": "Several stations have gaps and drifting sensors. Results must be readable by a duty engineer without a data background.",
+    "problem_statement": "Our stations log flow and pressure every minute, and the files are only opened after a complaint. Some leaks run for months.",
+    "expected_outcome": "A ranked daily list of stations worth checking, tested against the confirmed leaks."
+  },
+  {
+    "title": "Explain weight drift on a tablet press",
+    "org": "Meridian Generics",
+    "industry": "Pharmaceuticals",
+    "category": "Quality",
+    "difficulty": "intermediate",
+    "skills": [
+      "Statistics",
+      "Process engineering",
+      "Python"
+    ],
+    "status": "in_review",
+    "context": "We log compression force, turret speed and room humidity. Samples are weighed every 15 minutes.",
+    "constraints": "Data is anonymised and no product names will be shared. Proposed changes may not alter the validated recipe.",
+    "problem_statement": "Tablet weight creeps upward over long runs until operators correct it by hand. Nobody has shown whether powder, temperature or tool wear drives it.",
+    "expected_outcome": "A ranked explanation of likely causes, with the evidence for each and one low-risk trial to confirm it."
+  },
+  {
+    "title": "Know when fryer oil is really spent",
+    "org": "Sundar Snack Foods",
+    "industry": "Food processing",
+    "category": "Data",
+    "difficulty": "intermediate",
+    "skills": [
+      "Sensors",
+      "Chemistry",
+      "Embedded systems"
+    ],
+    "status": "published",
+    "context": "Four continuous fryers run at 175 °C. Lab tests for polar compounds take a day to come back.",
+    "constraints": "Anything in contact with oil must be food-grade and survive daily caustic cleaning. Readings are needed at least once an hour.",
+    "problem_statement": "We change fryer oil on a fixed schedule. Some batches go out greasy because the oil was finished, and some oil is discarded while still good.",
+    "expected_outcome": "A sensing approach that tracks our lab results closely enough to decide on an oil change during the shift."
+  }
+]

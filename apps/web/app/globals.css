@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Landscape with room for a full-height column beside the 3D scene. */
+@custom-variant wide (@media (orientation: landscape) and (min-height: 620px));
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 480px));
+
+@theme {
+  --color-*: initial;
+  --color-ink: #0c0a0a;
+  --color-coal: #181313;
+  --color-seam: #3a2f2f;
+  --color-red: #c8102e;
+  --color-ember: #ff5a5f;
+  --color-bone: #f6eeea;
+  --color-ash: #b3a6a2;
+  --font-sans: Calibri, Carlito, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-ink); color: var(--color-bone); font-size: 18px; scroll-padding-top: 5rem; color-scheme: dark; }
+  body { font-weight: 700; line-height: 1.5; }
+  h1, h2, h3 { line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  button, input, select, textarea { font-weight: 700; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--color-red); color: var(--color-bone); }
+}
+
+@utility shell { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 3.5rem); }
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 clamp(0.85rem, 3.5vw, 1.4rem); background: var(--color-red); color: var(--color-bone); transition: background-color 0.18s, color 0.18s; }
+  .btn-ink { background: var(--color-ink); }
+  .btn:hover { background: var(--color-bone); color: var(--color-ink); }
+  .btn:disabled { opacity: 0.5; }
+  .btn-line { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+  .field { display: block; width: 100%; min-height: 3rem; padding: 0.6rem 0.85rem; background: var(--color-ink); color: var(--color-bone); border: 2px solid var(--color-seam); }
+  .field:hover { border-color: var(--color-ash); }
+  .field:user-invalid { border-color: var(--color-ember); }
+  .field::placeholder { color: var(--color-ash); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

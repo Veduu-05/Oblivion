@@ -1,0 +1,39 @@
+# Render Blueprint: one web service and one PostgreSQL database. Steps: docs/DEPLOY_ON_RENDER.md
+# Both are on the free plan. To pay for more, change the two "plan" lines; the guide explains which plan fits.
+services:
+  - type: web
+    name: oblivion
+    runtime: docker
+    plan: free
+    region: oregon # Or ohio, virginia, frankfurt, singapore. Change it in both places before the first deploy.
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: oblivion-db
+          property: connectionString
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      # Render's free plan blocks the usual mail ports 25, 465 and 587.
+      - key: SMTP_PORT
+        value: "2525"
+      # Render asks for these when you create the Blueprint.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+
+databases:
+  - name: oblivion-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "18"
+    ipAllowList: [] # Only services in the same Render workspace can connect.

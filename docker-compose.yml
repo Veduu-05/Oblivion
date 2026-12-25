@@ -1,0 +1,25 @@
+# The whole site on your own computer: docker compose up --build
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment: { POSTGRES_USER: oblivion, POSTGRES_PASSWORD: oblivion, POSTGRES_DB: oblivion }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U oblivion"], interval: 3s, retries: 20 }
+
+  app:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: postgresql://oblivion:oblivion@db:5432/oblivion
+      WEB_ORIGIN: http://localhost:3000
+      SEED_PASSWORD: oblivion-demo-2026
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:3000/api/v1/health')"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  db:
