@@ -2,12 +2,6 @@
 
 A platform where verified companies post industrial challenges, and students, developers and engineers send proposals to solve them.
 
-## Where to start
-
-- **Put it online:** [docs/DEPLOY_ON_RENDER.md](docs/DEPLOY_ON_RENDER.md)
-- **Change the code:** [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
-- **How each feature behaves:** [docs/FEATURES.md](docs/FEATURES.md)
-
 ## What is in this folder
 
 ```
@@ -33,18 +27,5 @@ oblivion/
 └── .github/workflows/       Checks that run on GitHub after every push
 ```
 
-## Try it on your computer
 
-With Docker Desktop installed, run this in this folder:
 
-```
-docker compose up --build
-```
-
-Open http://localhost:3000. To add sample companies and challenges, run this in a second terminal:
-
-```
-docker compose exec app python -m app.seed
-```
-
-The sample accounts and their password are in `apps/api/.env.example`. Emails are printed in the first terminal instead of being sent. Without Docker, follow [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
